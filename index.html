@@ -1,0 +1,3654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduPath – Career Guidance Platform. Explore career pathways, discover interests, learn about mentorship, and try our interactive career consultation demo.">
+  <title>EduPath – Discover Your Future. Build Your Path.</title>
+  <style>
+    /* =========================================================
+       EduPath Design System & Base Styles
+       ========================================================= */
+    :root {
+      --navy-950: #090f24;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #1e3a8a;
+      --purple-700: #5b21b6;
+      --purple-600: #6d28d9;
+      --purple-500: #7c3aed;
+      --purple-100: #ede9fe;
+      --purple-50: #f5f3ff;
+      --sky-600: #0284c7;
+      --sky-500: #0ea5e9;
+      --sky-400: #38bdf8;
+      --sky-100: #e0f2fe;
+      --sky-50: #f0f9ff;
+      --bg-white: #ffffff;
+      --bg-lavender: #f6f4ff;
+      --bg-slate: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-soft: #ebe9fe;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #b91c1c;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+      --warning-text: #92400e;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 45px rgba(30, 58, 138, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1200px;
+      --header-height: 76px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 16px);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-body);
+      background-color: var(--bg-white);
+      overflow-x: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 0.65rem;
+      color: var(--text-main);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--sky-500);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 2000;
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section--lavender {
+      background: linear-gradient(180deg, var(--bg-lavender) 0%, #ffffff 100%);
+    }
+
+    .section--soft {
+      background-color: var(--bg-slate);
+    }
+
+    .section--navy {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, #1d1b4b 100%);
+      color: #e2e8f0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 44px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background-color: var(--purple-50);
+      border: 1px solid var(--purple-100);
+      color: var(--purple-700);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .section--navy .section-eyebrow {
+      background-color: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: var(--sky-400);
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      margin-bottom: 14px;
+    }
+
+    .section--navy .section-title {
+      color: #ffffff;
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .section--navy .section-subtitle {
+      color: #cbd5e1;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: 2px solid transparent;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition);
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple-600) 0%, var(--navy-700) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.26);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--purple-700) 0%, var(--navy-900) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(109, 40, 217, 0.32);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--navy-900);
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--sky-500);
+      color: var(--navy-700);
+      background-color: var(--sky-50);
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--sky-500) 0%, var(--sky-600) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.28);
+    }
+
+    .btn-accent:hover {
+      background: linear-gradient(135deg, var(--sky-600) 0%, var(--navy-700) 100%);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--purple-700);
+      border-color: var(--purple-100);
+      padding: 10px 18px;
+      min-height: 40px;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--purple-50);
+      border-color: var(--purple-500);
+    }
+
+    /* =========================================================
+       Navigation Bar
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-height);
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.is-scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.32rem;
+      color: var(--navy-900);
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-accent {
+      color: var(--purple-600);
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      color: var(--navy-900);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .nav-toggle:hover {
+      background-color: var(--bg-lavender);
+      border-color: var(--purple-500);
+    }
+
+    .nav-menu {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 16px 20px 24px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - var(--header-height));
+      overflow-y: auto;
+    }
+
+    .nav-menu.is-open {
+      display: flex;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-body);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      background-color: var(--purple-50);
+      color: var(--purple-700);
+    }
+
+    .nav-link--cta {
+      margin-top: 6px;
+      background: linear-gradient(135deg, var(--purple-600), var(--navy-700));
+      color: #ffffff;
+      justify-content: center;
+    }
+
+    .nav-link--cta:hover,
+    .nav-link--cta.is-active {
+      background: linear-gradient(135deg, var(--purple-700), var(--navy-900));
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       Section 1: Career Discovery Hero
+       ========================================================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 52px 0 72px;
+      background:
+        radial-gradient(circle at 8% 15%, rgba(124, 58, 237, 0.1) 0%, transparent 42%),
+        radial-gradient(circle at 92% 18%, rgba(14, 165, 233, 0.13) 0%, transparent 45%),
+        linear-gradient(180deg, #f7f5ff 0%, #ffffff 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      background-color: #ffffff;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-xs);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-700);
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-600), var(--sky-500));
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--navy-900);
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--purple-600) 0%, var(--sky-500) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      font-size: clamp(1rem, 1.8vw, 1.14rem);
+      color: var(--text-body);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions .btn {
+      flex: 1 1 auto;
+      min-width: 170px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 520px;
+    }
+
+    .hero-highlight {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .hero-highlight svg {
+      width: 20px;
+      height: 20px;
+      color: var(--purple-600);
+      flex-shrink: 0;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-illustration-card {
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(145deg, #ffffff 0%, #f3f0ff 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* =========================================================
+       Interactive Career Interest Selector & Recommendations
+       ========================================================= */
+    .discovery-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .interest-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .interest-counter {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--purple-700);
+      background-color: var(--purple-50);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--purple-100);
+    }
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .interest-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 14px;
+      min-height: 52px;
+      background-color: var(--bg-slate);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--navy-800);
+      text-align: left;
+      transition: all var(--transition);
+      width: 100%;
+    }
+
+    .interest-chip:hover {
+      border-color: var(--sky-500);
+      background-color: var(--sky-50);
+    }
+
+    .interest-chip.is-selected {
+      background: linear-gradient(135deg, var(--purple-50) 0%, var(--sky-50) 100%);
+      border-color: var(--purple-600);
+      color: var(--navy-900);
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.14);
+    }
+
+    .interest-chip-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--purple-600);
+    }
+
+    .interest-chip-check {
+      margin-left: auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: #ffffff;
+      transition: all var(--transition);
+    }
+
+    .interest-chip.is-selected .interest-chip-check {
+      background-color: var(--purple-600);
+      border-color: var(--purple-600);
+      color: #ffffff;
+    }
+
+    .discovery-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .alert-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      margin-top: 20px;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .alert-banner--warning {
+      background-color: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+    }
+
+    .alert-banner--info {
+      background-color: var(--sky-50);
+      border: 1px solid #bae6fd;
+      color: var(--navy-700);
+    }
+
+    .alert-banner--success {
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .recommendations-area {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .recommendations-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .recommendations-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .rec-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fafaff 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .rec-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .rec-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .match-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .match-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background-color: var(--sky-100);
+      color: var(--navy-700);
+    }
+
+    /* =========================================================
+       Section 2: Guidance Services
+       ========================================================= */
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .service-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--purple-100);
+    }
+
+    .service-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--purple-50) 0%, var(--sky-50) 100%);
+      border: 1px solid var(--border-soft);
+      color: var(--purple-600);
+      flex-shrink: 0;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0;
+    }
+
+    .service-card p {
+      color: var(--text-body);
+      font-size: 0.95rem;
+      margin-bottom: 0;
+      flex-grow: 1;
+    }
+
+    /* =========================================================
+       Section 3: Career Pathways & Category Tabs
+       ========================================================= */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      color: var(--text-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--purple-500);
+      color: var(--purple-700);
+      background-color: var(--purple-50);
+    }
+
+    .tab-btn.is-active {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--purple-600) 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .pathways-status {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .career-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .career-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--sky-400);
+    }
+
+    .career-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .career-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background-color: var(--sky-50);
+      border: 1px solid var(--sky-100);
+      color: var(--navy-700);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .career-category-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--purple-700);
+      background-color: var(--purple-50);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 6px;
+    }
+
+    .career-title {
+      font-size: 1.15rem;
+      margin-bottom: 0;
+    }
+
+    .career-desc {
+      font-size: 0.94rem;
+      color: var(--text-body);
+      margin-bottom: 0;
+    }
+
+    .career-meta-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-slate);
+      border: 1px solid var(--border);
+      color: var(--navy-800);
+    }
+
+    .career-detail-line {
+      font-size: 0.89rem;
+      color: var(--text-body);
+      margin: 0;
+    }
+
+    .career-detail-line strong {
+      color: var(--navy-900);
+    }
+
+    /* =========================================================
+       Section 4: Mentorship Process
+       ========================================================= */
+    .steps-timeline {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      position: relative;
+    }
+
+    .step-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-600) 0%, var(--sky-500) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(109, 40, 217, 0.25);
+    }
+
+    .step-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background-color: var(--purple-50);
+      color: var(--purple-600);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0;
+    }
+
+    .step-card p {
+      font-size: 0.91rem;
+      color: var(--text-body);
+      margin-bottom: 0;
+    }
+
+    .mentorship-cta {
+      text-align: center;
+      margin-top: 34px;
+    }
+
+    /* =========================================================
+       Section 5: Success Stories (Sample Demonstration)
+       ========================================================= */
+    .demo-disclaimer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      background-color: var(--sky-50);
+      border: 1px solid #bae6fd;
+      color: var(--navy-700);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    .slider-shell {
+      position: relative;
+      background-color: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .slider-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .story-slide {
+      flex: 0 0 100%;
+      min-width: 0;
+      padding: 6px;
+    }
+
+    .story-card {
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-lavender) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .story-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .story-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #ffffff;
+      box-shadow: var(--shadow-sm);
+      background-color: var(--purple-100);
+    }
+
+    .story-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin: 0 0 2px;
+    }
+
+    .story-edu {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .story-career-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--purple-700);
+      background-color: #ffffff;
+      border: 1px solid var(--purple-100);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .story-quote {
+      font-size: 0.96rem;
+      color: var(--text-body);
+      font-style: italic;
+      margin: 0;
+      flex-grow: 1;
+    }
+
+    .story-sample-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    .story-header > div:last-child,
+    .career-card-head > div:last-child,
+    .benefit-item > div {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .slider-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .slider-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      color: var(--navy-900);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+    }
+
+    .slider-btn:hover {
+      border-color: var(--purple-500);
+      background-color: var(--purple-50);
+      color: var(--purple-700);
+    }
+
+    .slider-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 50%;
+      border: 0;
+      background-color: #cbd5e1;
+      transition: all var(--transition);
+    }
+
+    .slider-dot.is-active {
+      width: 26px;
+      border-radius: var(--radius-full);
+      background-color: var(--purple-600);
+    }
+
+    /* =========================================================
+       Section 6: Consultation Booking Form
+       ========================================================= */
+    .consultation-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .consultation-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .benefits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .benefit-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--sky-400);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .benefit-item h3 {
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .benefit-item p {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    .consultation-illustration {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .form-card {
+      background-color: #ffffff;
+      color: var(--text-body);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .form-demo-note {
+      font-size: 0.85rem;
+      color: var(--navy-700);
+      background-color: var(--sky-50);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .required-star {
+      color: #dc2626;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #cbd5e1;
+      background-color: #ffffff;
+      color: var(--navy-900);
+      font-size: 0.96rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--purple-600);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+      outline: none;
+    }
+
+    .form-control.is-invalid {
+      border-color: #dc2626;
+      background-color: #fffafa;
+    }
+
+    textarea.form-control {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .field-error {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--error-text);
+      min-height: 1.1em;
+    }
+
+    .form-submit-row {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-card {
+      margin-top: 22px;
+      background-color: var(--success-bg);
+      border: 1.5px solid var(--success-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      color: var(--success-text);
+    }
+
+    .summary-card h4 {
+      color: var(--success-text);
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-list {
+      margin-top: 14px;
+      background-color: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      color: var(--navy-900);
+      font-size: 0.92rem;
+    }
+
+    .summary-item strong {
+      color: var(--navy-800);
+    }
+
+    /* =========================================================
+       Modal Dialog (Service Learn More)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background-color: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--bg-slate);
+      color: var(--navy-900);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background-color: var(--purple-50);
+      border-color: var(--purple-500);
+    }
+
+    .modal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 22px;
+    }
+
+    .modal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
+    .modal-list svg {
+      width: 18px;
+      height: 18px;
+      color: var(--purple-600);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* =========================================================
+       Footer
+       ========================================================= */
+    .site-footer {
+      background-color: var(--navy-950);
+      color: #cbd5e1;
+      padding: 48px 0 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .footer-heading {
+      color: #ffffff;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--sky-400);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* =========================================================
+       Responsive Media Queries (320px -> 1440px+)
+       ========================================================= */
+    @media (min-width: 576px) {
+      .recommendations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid--2col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-field--full {
+        grid-column: 1 / -1;
+      }
+
+      .summary-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .summary-item--full {
+        grid-column: 1 / -1;
+      }
+
+      .discovery-box {
+        padding: 32px;
+      }
+
+      .form-card {
+        padding: 32px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 84px 0;
+      }
+
+      .cards-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .interest-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .steps-timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .story-slide {
+        flex: 0 0 50%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-toggle {
+        display: none;
+      }
+
+      .nav-menu {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+        gap: 4px;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .nav-link {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+      }
+
+      .nav-link--cta {
+        margin-top: 0;
+        margin-left: 6px;
+        padding: 9px 16px;
+      }
+
+      .hero {
+        padding: 68px 0 88px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+      }
+
+      .hero-actions .btn {
+        flex: 0 0 auto;
+      }
+
+      .cards-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .recommendations-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .steps-timeline {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .consultation-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 40px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .nav-link {
+        padding: 8px 14px;
+        font-size: 0.94rem;
+      }
+
+      .story-slide {
+        flex: 0 0 33.3333%;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .interest-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .slider-shell {
+        padding: 16px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- =======================================================
+       Header & Navigation
+       ======================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand" aria-label="EduPath Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" role="img" aria-label="EduPath logo">
+          <defs>
+            <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6d28d9"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#brandGrad)"/>
+          <path d="M20 9L30 14L20 19L10 14L20 9Z" fill="#ffffff"/>
+          <path d="M13 18V24.5C13 26.8 16.1 29 20 29C23.9 29 27 26.8 27 24.5V18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <circle cx="30" cy="21" r="2.2" fill="#bae6fd"/>
+        </svg>
+        <span>Edu<span class="brand-accent">Path</span></span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home" class="nav-link is-active">Home</a></li>
+          <li><a href="#career-discovery" class="nav-link">Career Discovery</a></li>
+          <li><a href="#guidance-services" class="nav-link">Guidance Services</a></li>
+          <li><a href="#career-pathways" class="nav-link">Career Pathways</a></li>
+          <li><a href="#mentorship" class="nav-link">Mentorship</a></li>
+          <li><a href="#success-stories" class="nav-link">Success Stories</a></li>
+          <li><a href="#consultation" class="nav-link nav-link--cta">Consultation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =======================================================
+         Section 1: Career Discovery Hero
+         ======================================================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>EduPath Career Guidance Platform</span>
+          </div>
+          <h1 class="hero-title">Discover Your Future. <span>Build Your Path.</span></h1>
+          <p class="hero-description">
+            Navigate college choices, match your personal interests to real-world industries, and map out a clear academic and career roadmap designed for students and emerging graduates.
+          </p>
+          <div class="hero-actions">
+            <a href="#career-pathways" class="btn btn-primary" id="hero-explore-btn">
+              <span>Explore Careers</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#career-discovery" class="btn btn-secondary" id="hero-find-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <span>Find My Career</span>
+            </a>
+          </div>
+          <div class="hero-highlights">
+            <div class="hero-highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+              <span>7 Core Career Domains</span>
+            </div>
+            <div class="hero-highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2-6.3z"/>
+              </svg>
+              <span>Interactive Interest Matcher</span>
+            </div>
+            <div class="hero-highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span>5-Step Mentorship Roadmap</span>
+            </div>
+            <div class="hero-highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
+              </svg>
+              <span>Counselling Request Demo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-illustration-card">
+            <svg viewBox="0 0 540 420" width="540" height="420" role="img" aria-label="Educational illustration showing a student compass guiding toward Technology, Design, Business, and Science career pathways">
+              <defs>
+                <linearGradient id="heroBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ede9fe"/>
+                  <stop offset="100%" stop-color="#e0f2fe"/>
+                </linearGradient>
+                <linearGradient id="heroCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6d28d9"/>
+                  <stop offset="100%" stop-color="#0ea5e9"/>
+                </linearGradient>
+                <linearGradient id="heroNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#1e3a8a"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Soft Decorative Backdrop -->
+              <rect x="14" y="14" width="512" height="392" rx="26" fill="url(#heroBgGrad)"/>
+              <circle cx="92" cy="84" r="46" fill="#ffffff" fill-opacity="0.55"/>
+              <circle cx="445" cy="336" r="58" fill="#ffffff" fill-opacity="0.5"/>
+
+              <!-- Dotted Pathway Curves -->
+              <path d="M120 305 C190 260, 200 185, 270 185 C340 185, 360 115, 425 100" stroke="#7c3aed" stroke-width="4" stroke-dasharray="8 8" fill="none" stroke-linecap="round"/>
+              <path d="M120 305 C180 325, 260 320, 355 278" stroke="#0ea5e9" stroke-width="3.5" stroke-dasharray="6 8" fill="none" stroke-linecap="round"/>
+
+              <!-- Central Compass / Dashboard Card -->
+              <rect x="150" y="96" width="240" height="210" rx="22" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+              <rect x="170" y="116" width="96" height="12" rx="6" fill="#e2e8f0"/>
+              <rect x="170" y="136" width="64" height="8" rx="4" fill="#cbd5e1"/>
+
+              <!-- Compass Emblem -->
+              <circle cx="270" cy="208" r="56" fill="#f5f3ff" stroke="#7c3aed" stroke-width="3"/>
+              <circle cx="270" cy="208" r="42" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+              <polygon points="270,174 282,208 270,242 258,208" fill="url(#heroCardGrad)"/>
+              <polygon points="270,174 282,208 258,208" fill="#6d28d9"/>
+              <circle cx="270" cy="208" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+
+              <!-- Floating Milestone Card: Top Left (Graduation / Academic) -->
+              <rect x="34" y="42" width="166" height="74" rx="16" fill="url(#heroNavyGrad)"/>
+              <circle cx="66" cy="79" r="18" fill="#38bdf8" fill-opacity="0.22"/>
+              <path d="M66 68L78 74L66 80L54 74L66 68Z" fill="#38bdf8"/>
+              <path d="M58 77V83C58 85 61.5 87 66 87C70.5 87 74 85 74 83V77" stroke="#ffffff" stroke-width="2" fill="none"/>
+              <rect x="94" y="64" width="84" height="10" rx="5" fill="#ffffff"/>
+              <rect x="94" y="82" width="60" height="8" rx="4" fill="#94a3b8"/>
+
+              <!-- Floating Milestone Card: Top Right (Career Match) -->
+              <rect x="348" y="46" width="158" height="78" rx="16" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+              <circle cx="380" cy="85" r="18" fill="#e0f2fe"/>
+              <path d="M373 85L378 90L388 79" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="408" y="70" width="76" height="10" rx="5" fill="#0f172a"/>
+              <rect x="408" y="88" width="54" height="8" rx="4" fill="#64748b"/>
+
+              <!-- Floating Milestone Card: Bottom Left (Student Profile) -->
+              <rect x="36" y="276" width="174" height="88" rx="16" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+              <circle cx="72" cy="320" r="22" fill="#ede9fe"/>
+              <circle cx="72" cy="313" r="8" fill="#6d28d9"/>
+              <path d="M57 334C59 326 65 323 72 323C79 323 85 326 87 334" fill="#7c3aed"/>
+              <rect x="104" y="302" width="82" height="10" rx="5" fill="#0f172a"/>
+              <rect x="104" y="320" width="66" height="8" rx="4" fill="#64748b"/>
+              <rect x="104" y="336" width="46" height="12" rx="6" fill="#ede9fe"/>
+
+              <!-- Floating Milestone Card: Bottom Right (Skills & Growth) -->
+              <rect x="328" y="284" width="176" height="86" rx="16" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+              <rect x="348" y="302" width="72" height="10" rx="5" fill="#0f172a"/>
+              <rect x="348" y="326" width="20" height="26" rx="4" fill="#bae6fd"/>
+              <rect x="376" y="318" width="20" height="34" rx="4" fill="#38bdf8"/>
+              <rect x="404" y="310" width="20" height="42" rx="4" fill="#7c3aed"/>
+              <rect x="432" y="302" width="20" height="50" rx="4" fill="#0ea5e9"/>
+              <path d="M466 312L474 304L482 312M474 304V328" stroke="#6d28d9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         Functionality 1 & 2: Career Interest Selector & Recommendations
+         ======================================================= -->
+    <section class="section section--lavender" id="career-discovery">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Interactive Career Finder</div>
+          <h2 class="section-title">Discover Pathways Based on Your Interests</h2>
+          <p class="section-subtitle">
+            Select one or more subjects and fields that excite you, then click <strong>Find My Career</strong> to view tailored career recommendations, required skills, and study backgrounds.
+          </p>
+        </div>
+
+        <div class="discovery-box">
+          <div class="interest-header-row">
+            <div>
+              <h3 style="margin-bottom: 4px;">Step 1: Choose Your Areas of Interest</h3>
+              <p style="margin-bottom: 0; font-size: 0.92rem; color: var(--text-muted);">Tap or click any combination of interests below.</p>
+            </div>
+            <span class="interest-counter" id="interest-counter" aria-live="polite">0 selected</span>
+          </div>
+
+          <div class="interest-grid" id="interest-grid" role="group" aria-label="Career interests selector">
+            <button type="button" class="interest-chip" data-interest="Technology" aria-pressed="false">
+              <svg class="interest-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>
+              </svg>
+              <span>Technology</span>
+              <span class="interest-chip-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="interest-chip" data-interest="Business" aria-pressed="false">
+              <svg class="interest-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+              <span>Business</span>
+              <span class="interest-chip-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="interest-chip" data-interest="Healthcare" aria-pressed="false">
+              <svg class="interest-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+              <span>Healthcare</span>
+              <span class="interest-chip-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="interest-chip" data-interest="Design" aria-pressed="false">
+              <svg class="interest-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/>
+              </svg>
+              <span>Design</span>
+              <span class="interest-chip-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="interest-chip" data-interest="Finance" aria-pressed="false">
+              <svg class="interest-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+              <span>Finance</span>
+              <span class="interest-chip-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="interest-chip" data-interest="Science" aria-pressed="false">
+              <svg class="interest-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>
+              </svg>
+              <span>Science</span>
+              <span class="interest-chip-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="interest-chip" data-interest="Communication" aria-pressed="false">
+              <svg class="interest-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>Communication</span>
+              <span class="interest-chip-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="interest-chip" data-interest="Creative Arts" aria-pressed="false">
+              <svg class="interest-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/>
+              </svg>
+              <span>Creative Arts</span>
+              <span class="interest-chip-check" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="discovery-actions">
+            <button type="button" class="btn btn-primary" id="find-career-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <span>Find My Career</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="clear-interests-btn">Clear Selection</button>
+          </div>
+
+          <div id="discovery-feedback" aria-live="polite"></div>
+
+          <div class="recommendations-area" id="recommendations-area" hidden>
+            <div class="recommendations-header">
+              <div>
+                <h3 id="recommendations-title" style="margin-bottom: 4px;">Recommended Career Pathways</h3>
+                <p id="recommendations-subtitle" style="margin-bottom: 0; font-size: 0.92rem; color: var(--text-muted);"></p>
+              </div>
+              <a href="#consultation" class="btn btn-ghost">Discuss With a Counsellor</a>
+            </div>
+            <div class="recommendations-grid" id="recommendations-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         Section 2: Guidance Services
+         ======================================================= -->
+    <section class="section" id="guidance-services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Guidance Services</div>
+          <h2 class="section-title">Comprehensive Career Support for Every Stage</h2>
+          <p class="section-subtitle">
+            From discovering your natural strengths to preparing for college admissions and graduate interviews, EduPath structures your journey with clarity.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2-6.3z"/>
+              </svg>
+            </div>
+            <h3>Career Assessment</h3>
+            <p>Evaluate your personal interests, aptitude, and work-style preferences to uncover high-fit career fields before choosing a specialization.</p>
+            <div>
+              <button type="button" class="btn btn-ghost service-learn-btn" data-service="career-assessment">Learn More</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </div>
+            <h3>Career Counselling</h3>
+            <p>One-on-one structured sessions designed to resolve confusion between multiple degrees, compare job markets, and set realistic goals.</p>
+            <div>
+              <button type="button" class="btn btn-ghost service-learn-btn" data-service="career-counselling">Learn More</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+              </svg>
+            </div>
+            <h3>Skill Assessment</h3>
+            <p>Identify technical and soft skill gaps relative to target industry roles so you know exactly which certifications or projects to prioritize.</p>
+            <div>
+              <button type="button" class="btn btn-ghost service-learn-btn" data-service="skill-assessment">Learn More</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <h3>Educational Guidance</h3>
+            <p>Navigate undergraduate majors, postgraduate programs, online specializations, and prerequisite subjects tailored to your target profession.</p>
+            <div>
+              <button type="button" class="btn btn-ghost service-learn-btn" data-service="educational-guidance">Learn More</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>
+              </svg>
+            </div>
+            <h3>Career Planning</h3>
+            <p>Build a semester-by-semester action plan covering internships, capstone projects, networking milestones, and entry-level job readiness.</p>
+            <div>
+              <button type="button" class="btn btn-ghost service-learn-btn" data-service="career-planning">Learn More</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h3>Resume and Interview Guidance</h3>
+            <p>Craft ATS-friendly student resumes, strengthen portfolio storytelling, and practice structured behavioral and technical interviews.</p>
+            <div>
+              <button type="button" class="btn btn-ghost service-learn-btn" data-service="resume-interview">Learn More</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         Section 3: Career Pathways + Functionality 3 (Category Tabs)
+         ======================================================= -->
+    <section class="section section--soft" id="career-pathways">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Career Pathways</div>
+          <h2 class="section-title">Explore High-Growth Career Options</h2>
+          <p class="section-subtitle">
+            Browse curated career tracks across major disciplines. Use the category tabs below to filter roles, inspect required skills, and review educational backgrounds.
+          </p>
+        </div>
+
+        <div class="tabs-bar" id="pathway-tabs" role="tablist" aria-label="Career pathway categories">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-category="All">All Careers</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Technology">Technology</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Business">Business</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Healthcare">Healthcare</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Design">Design</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Finance">Finance</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Science">Science</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Communication">Communication</button>
+        </div>
+
+        <p class="pathways-status" id="pathways-status" aria-live="polite"></p>
+
+        <div class="cards-grid-3" id="pathways-grid" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         Section 4: Mentorship Process
+         ======================================================= -->
+    <section class="section" id="mentorship">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Mentorship Process</div>
+          <h2 class="section-title">Your 5-Step Journey to Career Clarity</h2>
+          <p class="section-subtitle">
+            Our structured mentorship model turns uncertainty into steady progress—from your first self-discovery check-in to launching your career.
+          </p>
+        </div>
+
+        <ol class="steps-timeline">
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">1</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Discover Your Interests</h3>
+            <p>Explore academic subjects, everyday problems you enjoy solving, and industries that align with your curiosity.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">2</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Complete Career Assessment</h3>
+            <p>Take structured aptitude and skill evaluations to benchmark strengths and shortlist realistic career options.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">3</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Connect With a Mentor</h3>
+            <p>Review your assessment insights alongside an experienced guide who understands your target degree and sector.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">4</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Create Your Career Plan</h3>
+            <p>Map out target courses, portfolio projects, internships, and certification timelines into an actionable roadmap.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">5</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Start Your Career Journey</h3>
+            <p>Apply with confidence using polished resumes, interview readiness, and ongoing milestone check-ins.</p>
+          </li>
+        </ol>
+
+        <div class="mentorship-cta">
+          <a href="#consultation" class="btn btn-primary">Request a Demo Consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         Section 5: Career Guidance Success Stories (Sample Demos)
+         ======================================================= -->
+    <section class="section section--lavender" id="success-stories">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Success Stories</div>
+          <h2 class="section-title">How Guided Planning Shapes Student Futures</h2>
+          <p class="section-subtitle">
+            Explore sample student journeys demonstrating how structured interest discovery and mentorship help college students transition into fulfilling careers.
+          </p>
+          <div class="demo-disclaimer-pill" role="note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span>Sample demonstration profiles (fictional examples for illustration)</span>
+          </div>
+        </div>
+
+        <div class="slider-shell" aria-roledescription="carousel" aria-label="Sample student success stories">
+          <div class="slider-viewport">
+            <div class="slider-track" id="stories-track">
+              <!-- Slide 1 -->
+              <article class="story-slide">
+                <div class="story-card">
+                  <div class="story-header">
+                    <div class="story-avatar">
+                      <svg viewBox="0 0 80 80" width="64" height="64" role="img" aria-label="Illustrated portrait of Aarav Mehta, sample student">
+                        <rect width="80" height="80" fill="#ede9fe"/>
+                        <circle cx="40" cy="31" r="15" fill="#f3c6a5"/>
+                        <path d="M24 30C24 18 33 13 41 13C49 13 56 19 56 30C53 24 47 21 40 21C33 21 27 24 24 30Z" fill="#1e293b"/>
+                        <path d="M16 80C18 61 28 53 40 53C52 53 62 61 64 80Z" fill="#6d28d9"/>
+                        <circle cx="35" cy="31" r="1.8" fill="#0f172a"/>
+                        <circle cx="45" cy="31" r="1.8" fill="#0f172a"/>
+                        <path d="M36 37C38 39 42 39 44 37" stroke="#9a5b3a" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="story-name">Aarav Mehta</h3>
+                      <p class="story-edu">B.Tech Computer Science Student</p>
+                      <span class="story-career-badge">Target Role: Software Developer</span>
+                    </div>
+                  </div>
+                  <p class="story-quote">
+                    “I was torn between networking and application development. Using the Career Interest Selector and a structured project roadmap helped me focus on full-stack web engineering and build two portfolio apps.”
+                  </p>
+                  <div class="story-sample-tag">Sample Student Story • Demonstration Profile</div>
+                </div>
+              </article>
+
+              <!-- Slide 2 -->
+              <article class="story-slide">
+                <div class="story-card">
+                  <div class="story-header">
+                    <div class="story-avatar">
+                      <svg viewBox="0 0 80 80" width="64" height="64" role="img" aria-label="Illustrated portrait of Priya Nair, sample student">
+                        <rect width="80" height="80" fill="#e0f2fe"/>
+                        <path d="M21 36C21 19 30 12 40 12C50 12 59 19 59 36V50H21V36Z" fill="#312e81"/>
+                        <circle cx="40" cy="32" r="14" fill="#e8b896"/>
+                        <path d="M16 80C18 61 28 53 40 53C52 53 62 61 64 80Z" fill="#0284c7"/>
+                        <circle cx="35" cy="32" r="1.8" fill="#0f172a"/>
+                        <circle cx="45" cy="32" r="1.8" fill="#0f172a"/>
+                        <path d="M36 38C38 40 42 40 44 38" stroke="#9a5b3a" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="story-name">Priya Nair</h3>
+                      <p class="story-edu">B.Des Visual Communication Graduate</p>
+                      <span class="story-career-badge">Target Role: UI/UX Designer</span>
+                    </div>
+                  </div>
+                  <p class="story-quote">
+                    “Combining my interests in Design and Technology pointed me toward UI/UX Design. The portfolio and resume guidance helped me present case studies clearly instead of only showing static artwork.”
+                  </p>
+                  <div class="story-sample-tag">Sample Student Story • Demonstration Profile</div>
+                </div>
+              </article>
+
+              <!-- Slide 3 -->
+              <article class="story-slide">
+                <div class="story-card">
+                  <div class="story-header">
+                    <div class="story-avatar">
+                      <svg viewBox="0 0 80 80" width="64" height="64" role="img" aria-label="Illustrated portrait of Daniel Okafor, sample student">
+                        <rect width="80" height="80" fill="#ede9fe"/>
+                        <circle cx="40" cy="32" r="15" fill="#9c6644"/>
+                        <path d="M25 27C26 17 33 13 40 13C47 13 54 17 55 27C50 22 30 22 25 27Z" fill="#0f172a"/>
+                        <path d="M16 80C18 61 28 53 40 53C52 53 62 61 64 80Z" fill="#1e3a8a"/>
+                        <circle cx="35" cy="32" r="1.8" fill="#0f172a"/>
+                        <circle cx="45" cy="32" r="1.8" fill="#0f172a"/>
+                        <path d="M36 38C38 40 42 40 44 38" stroke="#4a2c18" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="story-name">Daniel Okafor</h3>
+                      <p class="story-edu">B.Com Accounting &amp; Finance Final Year</p>
+                      <span class="story-career-badge">Target Role: Financial Analyst</span>
+                    </div>
+                  </div>
+                  <p class="story-quote">
+                    “I wanted a quantitative business career beyond traditional bookkeeping. Exploring Finance and Business pathways showed me the exact financial modelling and Excel skills needed for analyst internships.”
+                  </p>
+                  <div class="story-sample-tag">Sample Student Story • Demonstration Profile</div>
+                </div>
+              </article>
+
+              <!-- Slide 4 -->
+              <article class="story-slide">
+                <div class="story-card">
+                  <div class="story-header">
+                    <div class="story-avatar">
+                      <svg viewBox="0 0 80 80" width="64" height="64" role="img" aria-label="Illustrated portrait of Sofia Alvarez, sample student">
+                        <rect width="80" height="80" fill="#e0f2fe"/>
+                        <path d="M20 35C20 18 29 12 40 12C51 12 60 18 60 35V52H20V35Z" fill="#4338ca"/>
+                        <circle cx="40" cy="32" r="14" fill="#f1c7a6"/>
+                        <path d="M16 80C18 61 28 53 40 53C52 53 62 61 64 80Z" fill="#7c3aed"/>
+                        <rect x="31" y="29" width="7" height="5" rx="1.5" stroke="#0f172a" stroke-width="1.4" fill="none"/>
+                        <rect x="42" y="29" width="7" height="5" rx="1.5" stroke="#0f172a" stroke-width="1.4" fill="none"/>
+                        <line x1="38" y1="31.5" x2="42" y2="31.5" stroke="#0f172a" stroke-width="1.4"/>
+                        <path d="M36 39C38 41 42 41 44 39" stroke="#9a5b3a" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="story-name">Sofia Alvarez</h3>
+                      <p class="story-edu">B.Sc Life Sciences Student</p>
+                      <span class="story-career-badge">Target Role: Health Informatics Specialist</span>
+                    </div>
+                  </div>
+                  <p class="story-quote">
+                    “Seeing how Healthcare and Technology intersect opened up Health Informatics for me. The 5-step mentorship plan made it clear which data courses to pair with my biology major.”
+                  </p>
+                  <div class="story-sample-tag">Sample Student Story • Demonstration Profile</div>
+                </div>
+              </article>
+
+              <!-- Slide 5 -->
+              <article class="story-slide">
+                <div class="story-card">
+                  <div class="story-header">
+                    <div class="story-avatar">
+                      <svg viewBox="0 0 80 80" width="64" height="64" role="img" aria-label="Illustrated portrait of Hannah Brooks, sample student">
+                        <rect width="80" height="80" fill="#ede9fe"/>
+                        <path d="M22 36C22 18 30 12 40 12C50 12 58 18 58 36V48H22V36Z" fill="#92400e"/>
+                        <circle cx="40" cy="32" r="14" fill="#fad7be"/>
+                        <path d="M16 80C18 61 28 53 40 53C52 53 62 61 64 80Z" fill="#0ea5e9"/>
+                        <circle cx="35" cy="32" r="1.8" fill="#0f172a"/>
+                        <circle cx="45" cy="32" r="1.8" fill="#0f172a"/>
+                        <path d="M36 38C38 40 42 40 44 38" stroke="#9a5b3a" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="story-name">Hannah Brooks</h3>
+                      <p class="story-edu">B.A. Media &amp; Business Minor</p>
+                      <span class="story-career-badge">Target Role: Content Strategist</span>
+                    </div>
+                  </div>
+                  <p class="story-quote">
+                    “I loved writing and audience analytics but didn't know how to combine them professionally. Exploring Communication pathways gave me clarity on SEO, editorial strategy, and campaign measurement.”
+                  </p>
+                  <div class="story-sample-tag">Sample Student Story • Demonstration Profile</div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="slider-controls">
+            <button type="button" class="slider-btn" id="slider-prev" aria-label="Previous success story">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+              <span>Prev</span>
+            </button>
+
+            <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Choose story slide"></div>
+
+            <button type="button" class="slider-btn" id="slider-next" aria-label="Next success story">
+              <span>Next</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         Section 6: Consultation Section & Functionality 4
+         ======================================================= -->
+    <section class="section section--navy" id="consultation">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Career Counselling</div>
+          <h2 class="section-title">Book a Career Counselling Consultation</h2>
+          <p class="section-subtitle">
+            Have questions about choosing a degree, switching career tracks, or preparing for internships? Try our interactive consultation request form below.
+          </p>
+        </div>
+
+        <div class="consultation-grid">
+          <div class="consultation-info">
+            <h3 style="color: #ffffff; font-size: 1.35rem; margin-bottom: 4px;">Why Students Benefit From Career Counselling</h3>
+            <ul class="benefits-list">
+              <li class="benefit-item">
+                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <div>
+                  <h3>Objective Decision Clarity</h3>
+                  <p>Compare degrees, skill requirements, and career growth paths without guesswork or peer pressure.</p>
+                </div>
+              </li>
+              <li class="benefit-item">
+                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <div>
+                  <h3>Personalized Skill &amp; Course Roadmap</h3>
+                  <p>Walk away with concrete next steps for electives, certifications, and portfolio projects.</p>
+                </div>
+              </li>
+              <li class="benefit-item">
+                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <div>
+                  <h3>Confidence Before Interviews &amp; Applications</h3>
+                  <p>Align your resume, statement of purpose, and internship targets around a clear narrative.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="consultation-illustration">
+              <svg viewBox="0 0 440 200" width="440" height="200" role="img" aria-label="Illustration of a student and career mentor reviewing a pathway calendar together">
+                <rect x="4" y="4" width="432" height="192" rx="18" fill="#131c3a" stroke="#334155" stroke-width="1.5"/>
+                <!-- Calendar Block -->
+                <rect x="26" y="28" width="176" height="144" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.35"/>
+                <rect x="26" y="28" width="176" height="34" rx="14" fill="#6d28d9"/>
+                <rect x="26" y="48" width="176" height="14" fill="#6d28d9"/>
+                <circle cx="52" cy="45" r="5" fill="#ffffff"/>
+                <circle cx="176" cy="45" r="5" fill="#ffffff"/>
+                <rect x="44" y="78" width="32" height="24" rx="6" fill="#334155"/>
+                <rect x="86" y="78" width="32" height="24" rx="6" fill="#334155"/>
+                <rect x="128" y="78" width="32" height="24" rx="6" fill="#0ea5e9"/>
+                <rect x="44" y="112" width="32" height="24" rx="6" fill="#334155"/>
+                <rect x="86" y="112" width="32" height="24" rx="6" fill="#7c3aed"/>
+                <rect x="128" y="112" width="32" height="24" rx="6" fill="#334155"/>
+                <path d="M137 90L142 95L151 85" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+                <!-- Consultation Chat / Roadmap Nodes -->
+                <rect x="224" y="34" width="190" height="58" rx="14" fill="#1e293b" stroke="#7c3aed" stroke-opacity="0.5"/>
+                <circle cx="254" cy="63" r="16" fill="#38bdf8" fill-opacity="0.2"/>
+                <circle cx="254" cy="59" r="6" fill="#38bdf8"/>
+                <path d="M244 73C246 68 250 66 254 66C258 66 262 68 264 73" fill="#38bdf8"/>
+                <rect x="282" y="50" width="108" height="10" rx="5" fill="#f8fafc"/>
+                <rect x="282" y="68" width="76" height="8" rx="4" fill="#94a3b8"/>
+
+                <rect x="224" y="108" width="190" height="58" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.4"/>
+                <circle cx="254" cy="137" r="16" fill="#7c3aed" fill-opacity="0.3"/>
+                <path d="M247 137L252 142L262 131" stroke="#a78bfa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <rect x="282" y="124" width="96" height="10" rx="5" fill="#f8fafc"/>
+                <rect x="282" y="142" width="114" height="8" rx="4" fill="#94a3b8"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3>Request a Demo Consultation</h3>
+            <div class="form-demo-note" role="note">
+              <strong>Frontend Demo Notice:</strong> This form validates your inputs in the browser and generates a local confirmation summary. No data is transmitted to a server or booked with a real counsellor.
+            </div>
+
+            <form id="consultation-form" novalidate>
+              <div class="form-grid form-grid--2col">
+                <div class="form-field">
+                  <label for="student-name">Student Name <span class="required-star" aria-hidden="true">*</span></label>
+                  <input type="text" id="student-name" name="studentName" class="form-control" placeholder="e.g., Riya Sharma" autocomplete="name" required>
+                  <span class="field-error" id="error-student-name" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="student-email">Email Address <span class="required-star" aria-hidden="true">*</span></label>
+                  <input type="email" id="student-email" name="studentEmail" class="form-control" placeholder="e.g., riya@example.com" autocomplete="email" required>
+                  <span class="field-error" id="error-student-email" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="student-phone">Phone Number <span class="required-star" aria-hidden="true">*</span></label>
+                  <input type="tel" id="student-phone" name="studentPhone" class="form-control" placeholder="e.g., +91 98765 43210" autocomplete="tel" required>
+                  <span class="field-error" id="error-student-phone" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="current-education">Current Education <span class="required-star" aria-hidden="true">*</span></label>
+                  <select id="current-education" name="currentEducation" class="form-control" required>
+                    <option value="">Select your current level</option>
+                    <option value="High School / 12th Grade">High School / 12th Grade</option>
+                    <option value="Undergraduate (1st - 2nd Year)">Undergraduate (1st – 2nd Year)</option>
+                    <option value="Undergraduate (Final Year)">Undergraduate (Final Year)</option>
+                    <option value="Recent Graduate">Recent Graduate</option>
+                    <option value="Postgraduate Student">Postgraduate Student</option>
+                    <option value="Career Switcher / Other">Career Switcher / Other</option>
+                  </select>
+                  <span class="field-error" id="error-current-education" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="career-field">Interested Career Field <span class="required-star" aria-hidden="true">*</span></label>
+                  <select id="career-field" name="careerField" class="form-control" required>
+                    <option value="">Select a career field</option>
+                    <option value="Technology and IT">Technology and IT</option>
+                    <option value="Business and Management">Business and Management</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Design and Creative Arts">Design and Creative Arts</option>
+                    <option value="Finance and Accounting">Finance and Accounting</option>
+                    <option value="Science and Research">Science and Research</option>
+                    <option value="Media and Communication">Media and Communication</option>
+                    <option value="Undecided - Need Assessment">Undecided – Need Career Assessment</option>
+                  </select>
+                  <span class="field-error" id="error-career-field" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="preferred-date">Preferred Consultation Date <span class="required-star" aria-hidden="true">*</span></label>
+                  <input type="date" id="preferred-date" name="preferredDate" class="form-control" required>
+                  <span class="field-error" id="error-preferred-date" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="student-message">Message / Career Questions <span class="required-star" aria-hidden="true">*</span></label>
+                  <textarea id="student-message" name="studentMessage" class="form-control" placeholder="Share your current subjects, career questions, or goals..." required></textarea>
+                  <span class="field-error" id="error-student-message" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary" id="submit-consultation-btn">Submit Demo Request</button>
+              </div>
+            </form>
+
+            <div id="consultation-confirmation" class="summary-card" hidden aria-live="polite">
+              <h4>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <span>Consultation Request Submitted (Demo)</span>
+              </h4>
+              <p style="margin-bottom: 0; font-size: 0.92rem;">
+                Your consultation request has been submitted as a <strong>frontend demonstration</strong>. No real consultation has been booked or sent to an external counsellor.
+              </p>
+              <div class="summary-list" id="consultation-summary-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================
+       Service Details Modal
+       ======================================================= -->
+  <div class="modal-backdrop" id="service-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close service details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="section-eyebrow" id="modal-eyebrow">Guidance Service</div>
+      <h3 id="modal-title" style="font-size: 1.45rem; padding-right: 36px;">Service Title</h3>
+      <p id="modal-desc" style="color: var(--text-body);"></p>
+      <h4 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 6px;">What This Includes</h4>
+      <ul class="modal-list" id="modal-bullets"></ul>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="#consultation" class="btn btn-primary" id="modal-cta-btn">Try Consultation Demo</a>
+        <button type="button" class="btn btn-secondary" id="modal-dismiss-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       Footer
+       ======================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand footer-brand" aria-label="EduPath Back to Top">
+            <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" role="img" aria-label="EduPath footer logo">
+              <rect x="2" y="2" width="36" height="36" rx="10" fill="#6d28d9"/>
+              <path d="M20 9L30 14L20 19L10 14L20 9Z" fill="#ffffff"/>
+              <path d="M13 18V24.5C13 26.8 16.1 29 20 29C23.9 29 27 26.8 27 24.5V18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </svg>
+            <span>Edu<span style="color: var(--sky-400);">Path</span></span>
+          </a>
+          <p style="max-width: 360px; font-size: 0.92rem; margin-bottom: 8px;">
+            “Discover Your Future. Build Your Path.”
+          </p>
+          <p style="max-width: 380px; font-size: 0.85rem; color: #94a3b8; margin-bottom: 0;">
+            A lightweight, responsive career guidance demonstration platform built with pure HTML5, CSS3, inline SVG graphics, and vanilla JavaScript.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform Sections</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#career-discovery">Career Discovery</a></li>
+            <li><a href="#guidance-services">Guidance Services</a></li>
+            <li><a href="#career-pathways">Career Pathways</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Mentorship &amp; Demo</h3>
+          <ul class="footer-links">
+            <li><a href="#mentorship">Mentorship Process</a></li>
+            <li><a href="#success-stories">Success Stories (Sample)</a></li>
+            <li><a href="#consultation">Consultation Form</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> EduPath – Career Guidance Platform (Frontend Demo).</span>
+        <span>All testimonials &amp; bookings are interactive demonstration examples.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================
+       Vanilla JavaScript Application Logic
+       ======================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------------------------------
+         Data: Career Pathways & Recommendations Database
+         ----------------------------------------------------- */
+      var CAREERS = [
+        {
+          id: "software-developer",
+          title: "Software Developer",
+          category: "Technology",
+          categoryLabel: "Technology & IT",
+          interests: ["Technology", "Science"],
+          description: "Design, write, test, and maintain software applications, mobile tools, and cloud services that solve everyday problems.",
+          skills: ["Python / Java / JS", "Data Structures", "Git & Version Control", "Problem Solving"],
+          education: "B.Tech / B.Sc in Computer Science, Software Engineering, or coding bootcamp + portfolio",
+          opportunities: "Tech companies, SaaS startups, fintech engineering, product teams"
+        },
+        {
+          id: "data-analyst",
+          title: "Data Analyst",
+          category: "Technology",
+          categoryLabel: "Technology & IT",
+          interests: ["Technology", "Business", "Finance", "Science"],
+          description: "Collect, clean, and visualize datasets to uncover trends and help organizations make evidence-based decisions.",
+          skills: ["SQL", "Excel / Spreadsheets", "Python or R", "Tableau / Power BI"],
+          education: "B.Sc / B.Tech in Data Science, Statistics, Economics, Mathematics, or IT",
+          opportunities: "E-commerce, healthcare analytics, consulting firms, banking"
+        },
+        {
+          id: "cybersecurity-analyst",
+          title: "Cybersecurity Analyst",
+          category: "Technology",
+          categoryLabel: "Technology & IT",
+          interests: ["Technology"],
+          description: "Protect networks, cloud systems, and user data from cyber threats through monitoring, risk audits, and incident response.",
+          skills: ["Networking Basics", "Linux & Security", "Threat Analysis", "Ethical Hacking"],
+          education: "B.Tech / B.Sc in Cybersecurity, Computer Science, or IT + Security+ certification",
+          opportunities: "Security operations centers, banks, government agencies, cloud providers"
+        },
+        {
+          id: "web-developer",
+          title: "Web Developer",
+          category: "Technology",
+          categoryLabel: "Technology & IT",
+          interests: ["Technology", "Design", "Creative Arts"],
+          description: "Build fast, accessible, and responsive websites and interactive web applications for users on desktop and mobile.",
+          skills: ["HTML5 & CSS3", "JavaScript", "Responsive UI", "Web Accessibility"],
+          education: "Degree in Computer Science, Web Design, or self-taught project portfolio",
+          opportunities: "Digital agencies, product startups, freelance consulting, media companies"
+        },
+        {
+          id: "business-analyst",
+          title: "Business Analyst",
+          category: "Business",
+          categoryLabel: "Business & Management",
+          interests: ["Business", "Technology", "Communication"],
+          description: "Bridge the gap between business goals and technology teams by mapping processes, gathering requirements, and improving workflows.",
+          skills: ["Requirement Analysis", "Process Mapping", "SQL / Excel", "Stakeholder Communication"],
+          education: "BBA, B.Com, B.Tech, or MBA in Business Analytics / Operations",
+          opportunities: "IT consulting, enterprise operations, product companies, retail"
+        },
+        {
+          id: "marketing-executive",
+          title: "Marketing Executive",
+          category: "Business",
+          categoryLabel: "Business & Management",
+          interests: ["Business", "Communication", "Creative Arts"],
+          description: "Plan digital and brand campaigns, study audience behavior, and measure engagement to help products reach the right customers.",
+          skills: ["Digital Marketing", "Market Research", "Copywriting", "Campaign Analytics"],
+          education: "BBA / B.A. in Marketing, Mass Communication, or Business Management",
+          opportunities: "Brand agencies, consumer goods, SaaS growth teams, media houses"
+        },
+        {
+          id: "hr-specialist",
+          title: "HR Specialist",
+          category: "Business",
+          categoryLabel: "Business & Management",
+          interests: ["Business", "Communication"],
+          description: "Support talent recruitment, onboarding, employee engagement, and workplace learning programs across an organization.",
+          skills: ["Talent Sourcing", "Interviewing", "People Operations", "Conflict Resolution"],
+          education: "BBA / B.A. in Psychology, Human Resources, or MBA in HR Management",
+          opportunities: "Corporate HR departments, recruitment firms, edtech and healthcare groups"
+        },
+        {
+          id: "management-consultant",
+          title: "Management Consultant",
+          category: "Business",
+          categoryLabel: "Business & Management",
+          interests: ["Business", "Finance", "Communication"],
+          description: "Advise leadership teams on strategy, organizational efficiency, market expansion, and operational turnarounds.",
+          skills: ["Structured Thinking", "Financial Modeling", "Slide Storytelling", "Research"],
+          education: "Bachelor's in Business, Economics, or Engineering; often followed by an MBA",
+          opportunities: "Strategy consulting firms, corporate strategy teams, advisory practices"
+        },
+        {
+          id: "healthcare-administrator",
+          title: "Healthcare Administrator",
+          category: "Healthcare",
+          categoryLabel: "Healthcare",
+          interests: ["Healthcare", "Business"],
+          description: "Manage hospital operations, clinical schedules, budgets, and patient care quality standards behind the scenes.",
+          skills: ["Healthcare Operations", "Budgeting", "Policy Compliance", "Team Coordination"],
+          education: "Bachelor's or Master's in Healthcare Administration (BHA / MHA) or Public Health",
+          opportunities: "Hospitals, specialty clinics, public health departments, health networks"
+        },
+        {
+          id: "medical-researcher",
+          title: "Medical Researcher",
+          category: "Healthcare",
+          categoryLabel: "Healthcare",
+          interests: ["Healthcare", "Science"],
+          description: "Investigate diseases, test new therapies, and conduct clinical or laboratory studies that advance patient care.",
+          skills: ["Clinical Trial Design", "Biostatistics", "Lab Protocols", "Scientific Writing"],
+          education: "B.Sc / M.Sc in Biomedical Science, Biotechnology, Pharmacology, or Life Sciences",
+          opportunities: "University research labs, pharmaceutical R&D, public health institutes"
+        },
+        {
+          id: "health-informatics",
+          title: "Health Informatics Specialist",
+          category: "Healthcare",
+          categoryLabel: "Healthcare",
+          interests: ["Healthcare", "Technology", "Science"],
+          description: "Use electronic health records, clinical databases, and analytics tools to make healthcare delivery safer and faster.",
+          skills: ["EHR Systems", "Health Data Standards", "SQL & Analytics", "Privacy Compliance"],
+          education: "B.Sc in Health Informatics, Nursing/Life Sciences + Data Analytics, or CS",
+          opportunities: "Hospital IT teams, digital health startups, insurance analytics"
+        },
+        {
+          id: "ui-ux-designer",
+          title: "UI/UX Designer",
+          category: "Design",
+          categoryLabel: "Design & Creative Arts",
+          interests: ["Design", "Technology", "Creative Arts"],
+          description: "Research user needs and craft intuitive, accessible interfaces, wireframes, and interactive prototypes for apps and websites.",
+          skills: ["Figma & Prototyping", "User Research", "Wireframing", "Visual Hierarchy"],
+          education: "B.Des, HCI, Computer Science with design portfolio, or UX certification",
+          opportunities: "Software product teams, design studios, fintech and edtech companies"
+        },
+        {
+          id: "graphic-designer",
+          title: "Graphic Designer",
+          category: "Design",
+          categoryLabel: "Design & Creative Arts",
+          interests: ["Design", "Creative Arts", "Communication"],
+          description: "Create visual brand identities, typography systems, editorial layouts, and campaign graphics across print and digital media.",
+          skills: ["Typography", "Brand Identity", "Layout Design", "Vector Illustration"],
+          education: "B.Des / BFA in Graphic Design, Visual Communication, or portfolio track",
+          opportunities: "Creative agencies, publishing houses, in-house brand teams, freelancing"
+        },
+        {
+          id: "product-designer",
+          title: "Product Designer",
+          category: "Design",
+          categoryLabel: "Design & Creative Arts",
+          interests: ["Design", "Business", "Creative Arts"],
+          description: "Shape end-to-end digital or physical products by balancing user empathy, visual craft, and business feasibility.",
+          skills: ["Design Systems", "Interaction Design", "Usability Testing", "Product Thinking"],
+          education: "B.Des in Product/Interaction Design, Industrial Design, or related field",
+          opportunities: "Consumer tech brands, hardware startups, enterprise software teams"
+        },
+        {
+          id: "motion-multimedia-artist",
+          title: "Motion & Multimedia Artist",
+          category: "Design",
+          categoryLabel: "Design & Creative Arts",
+          interests: ["Creative Arts", "Design", "Communication"],
+          description: "Bring stories and educational concepts to life through 2D/3D animation, explainer videos, and interactive visuals.",
+          skills: ["Motion Graphics", "Storyboarding", "Visual Storytelling", "Video Editing"],
+          education: "B.Des / B.A. in Animation, Multimedia Arts, or Digital Media",
+          opportunities: "Edtech platforms, entertainment studios, advertising agencies"
+        },
+        {
+          id: "financial-analyst",
+          title: "Financial Analyst",
+          category: "Finance",
+          categoryLabel: "Finance & Accounting",
+          interests: ["Finance", "Business"],
+          description: "Evaluate company performance, forecast budgets, and analyze market trends to guide smart investment and spending decisions.",
+          skills: ["Financial Modeling", "Excel & Valuation", "Ratio Analysis", "Reporting"],
+          education: "B.Com, BBA Finance, Economics, or CFA Track",
+          opportunities: "Corporate finance teams, banks, investment firms, tech companies"
+        },
+        {
+          id: "accountant",
+          title: "Accountant",
+          category: "Finance",
+          categoryLabel: "Finance & Accounting",
+          interests: ["Finance", "Business"],
+          description: "Prepare accurate financial statements, manage tax compliance, and audit records to keep organizations transparent and compliant.",
+          skills: ["Accounting Principles", "Taxation & Audit", "Spreadsheet Mastery", "Attention to Detail"],
+          education: "B.Com / B.Sc Accounting + CA, CPA, or ACCA pathway",
+          opportunities: "Public accounting firms, corporate finance, non-profits, government"
+        },
+        {
+          id: "investment-analyst",
+          title: "Investment Analyst",
+          category: "Finance",
+          categoryLabel: "Finance & Accounting",
+          interests: ["Finance", "Science"],
+          description: "Research stocks, bonds, startups, and economic indicators to support portfolio managers and capital allocation strategies.",
+          skills: ["Equity Research", "Risk Assessment", "Quantitative Analysis", "Market Economics"],
+          education: "Bachelor's in Finance, Economics, Mathematics, or Engineering + CFA",
+          opportunities: "Asset management firms, venture capital, wealth advisory, banks"
+        },
+        {
+          id: "research-scientist",
+          title: "Research Scientist",
+          category: "Science",
+          categoryLabel: "Science & Research",
+          interests: ["Science"],
+          description: "Design experiments, test hypotheses, and publish findings in physics, chemistry, environmental science, or biotechnology.",
+          skills: ["Experimental Design", "Data Interpretation", "Lab Instrumentation", "Technical Writing"],
+          education: "B.Sc followed by M.Sc or Ph.D. in a specialized scientific discipline",
+          opportunities: "National laboratories, R&D centers, universities, clean-energy firms"
+        },
+        {
+          id: "data-scientist",
+          title: "Data Scientist",
+          category: "Science",
+          categoryLabel: "Science & Research",
+          interests: ["Science", "Technology", "Finance"],
+          description: "Combine statistical modeling, machine learning, and programming to build predictive systems from complex datasets.",
+          skills: ["Python & Statistics", "Machine Learning", "Data Wrangling", "Hypothesis Testing"],
+          education: "B.Sc / B.Tech / M.Sc in Data Science, Statistics, Mathematics, or CS",
+          opportunities: "AI & tech companies, fintech, healthcare research, logistics"
+        },
+        {
+          id: "laboratory-analyst",
+          title: "Laboratory Analyst",
+          category: "Science",
+          categoryLabel: "Science & Research",
+          interests: ["Science", "Healthcare"],
+          description: "Perform quality control testing, chemical assays, and biological sample analysis to ensure safety and scientific accuracy.",
+          skills: ["Lab Safety & QA", "Spectroscopy / Assays", "Documentation", "Analytical Chemistry"],
+          education: "B.Sc in Chemistry, Microbiology, Biochemistry, or Forensic Science",
+          opportunities: "Diagnostic labs, food & beverage QA, pharmaceuticals, environmental testing"
+        },
+        {
+          id: "content-strategist",
+          title: "Content Strategist",
+          category: "Communication",
+          categoryLabel: "Media & Communication",
+          interests: ["Communication", "Creative Arts", "Business"],
+          description: "Plan editorial calendars, brand messaging, and educational resources that inform audiences and support organizational goals.",
+          skills: ["Editorial Planning", "SEO Writing", "Audience Research", "Storytelling"],
+          education: "B.A. in Journalism, English, Mass Communication, or Marketing",
+          opportunities: "Digital publishers, tech companies, educational platforms, agencies"
+        },
+        {
+          id: "pr-specialist",
+          title: "Public Relations Specialist",
+          category: "Communication",
+          categoryLabel: "Media & Communication",
+          interests: ["Communication", "Business"],
+          description: "Manage media relations, craft press communications, and build positive public trust for organizations and initiatives.",
+          skills: ["Media Writing", "Public Speaking", "Crisis Communication", "Stakeholder Outreach"],
+          education: "B.A. / B.Sc in Public Relations, Communications, or Media Studies",
+          opportunities: "PR agencies, corporate communications, universities, non-profits"
+        },
+        {
+          id: "digital-media-producer",
+          title: "Digital Media Producer",
+          category: "Communication",
+          categoryLabel: "Media & Communication",
+          interests: ["Communication", "Creative Arts", "Design"],
+          description: "Produce podcasts, short-form educational videos, and multimedia campaigns from concept scripting to final publishing.",
+          skills: ["Scriptwriting", "Audio/Video Production", "Project Coordination", "Social Analytics"],
+          education: "B.A. / B.Sc in Media Production, Film, Journalism, or Digital Arts",
+          opportunities: "Broadcast & streaming media, university media labs, creator studios"
+        }
+      ];
+
+      /* -----------------------------------------------------
+         Data: Service Details for "Learn More" Modal
+         ----------------------------------------------------- */
+      var SERVICE_DETAILS = {
+        "career-assessment": {
+          eyebrow: "Service 01",
+          title: "Career Assessment",
+          description: "A structured self-discovery framework that helps students look beyond guesswork by connecting interests, academic strengths, and preferred work environments.",
+          bullets: [
+            "Maps personal interests across 8 core career clusters.",
+            "Highlights natural problem-solving, analytical, and creative tendencies.",
+            "Produces a shortlist of 3–5 matching career tracks to investigate."
+          ]
+        },
+        "career-counselling": {
+          eyebrow: "Service 02",
+          title: "Career Counselling",
+          description: "Guided conversations that give students space to compare options, weigh degree trade-offs, and build clarity around short- and long-term ambitions.",
+          bullets: [
+            "Compare interdisciplinary tracks (e.g., CS + Design or Biology + Data).",
+            "Address uncertainty before choosing majors or final-year specializations.",
+            "Translate broad curiosity into realistic career targets."
+          ]
+        },
+        "skill-assessment": {
+          eyebrow: "Service 03",
+          title: "Skill Assessment",
+          description: "Benchmark your current technical, digital, and communication abilities against entry-level industry expectations.",
+          bullets: [
+            "Spot high-impact skill gaps early while you are still in college.",
+            "Prioritize practical tools and certifications instead of random courses.",
+            "Track readiness across technical, analytical, and soft skills."
+          ]
+        },
+        "educational-guidance": {
+          eyebrow: "Service 04",
+          title: "Educational Guidance",
+          description: "Clear direction on undergraduate streams, elective combinations, postgraduate degrees, and credential pathways.",
+          bullets: [
+            "Align academic majors and minors with real job descriptions.",
+            "Understand prerequisite subjects for specialized masters or certifications.",
+            "Evaluate project-based learning alongside formal coursework."
+          ]
+        },
+        "career-planning": {
+          eyebrow: "Service 05",
+          title: "Career Planning",
+          description: "Turn long-term career goals into a manageable semester-by-semester roadmap with clear milestones.",
+          bullets: [
+            "Plan internship timelines, capstone projects, and portfolio pieces.",
+            "Balance coursework with skill-building and student leadership.",
+            "Set measurable 3-month, 6-month, and graduation goals."
+          ]
+        },
+        "resume-interview": {
+          eyebrow: "Service 06",
+          title: "Resume and Interview Guidance",
+          description: "Practical preparation to help students communicate their projects, internships, and potential with confidence.",
+          bullets: [
+            "Structure clean, readable resumes highlighting measurable outcomes.",
+            "Organize design, coding, or research portfolios for recruiters.",
+            "Practice behavioral STAR answers and role-specific interview scenarios."
+          ]
+        }
+      };
+
+      /* -----------------------------------------------------
+         Helper: Category SVG Icons (100% inline, zero external assets)
+         ----------------------------------------------------- */
+      function createCategoryIconSvg(category) {
+        var paths = {
+          Technology: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+          Business: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+          Healthcare: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+          Design: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>',
+          Finance: '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+          Science: '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>',
+          Communication: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'
+        };
+        var iconPath = paths[category] || paths.Technology;
+        return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconPath + '</svg>';
+      }
+
+      /* -----------------------------------------------------
+         1. Sticky Header, Mobile Menu & Active Nav Link
+         ----------------------------------------------------- */
+      var siteHeader = document.getElementById("site-header");
+      var navToggle = document.getElementById("nav-toggle");
+      var navMenu = document.getElementById("nav-menu");
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));
+
+      function setMenuOpen(open) {
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          navMenu.classList.add("is-open");
+        } else {
+          navMenu.classList.remove("is-open");
+        }
+      }
+
+      navToggle.addEventListener("click", function () {
+        var isOpen = navToggle.getAttribute("aria-expanded") === "true";
+        setMenuOpen(!isOpen);
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && navMenu.classList.contains("is-open")) {
+          setMenuOpen(false);
+          navToggle.focus();
+        }
+      });
+
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 12) {
+          siteHeader.classList.add("is-scrolled");
+        } else {
+          siteHeader.classList.remove("is-scrolled");
+        }
+      }, { passive: true });
+
+      // Highlight active navigation section on scroll
+      if ("IntersectionObserver" in window) {
+        var sections = document.querySelectorAll("main section[id]");
+        var sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute("id");
+              navLinks.forEach(function (link) {
+                if (link.getAttribute("href") === "#" + id) {
+                  link.classList.add("is-active");
+                } else {
+                  link.classList.remove("is-active");
+                }
+              });
+            }
+          });
+        }, { rootMargin: "-30% 0px -55% 0px" });
+
+        sections.forEach(function (sec) {
+          sectionObserver.observe(sec);
+        });
+      }
+
+      /* -----------------------------------------------------
+         2. Functionality 1 & 2: Interest Selector & Recommendations
+         ----------------------------------------------------- */
+      var selectedInterests = [];
+      var interestChips = Array.prototype.slice.call(document.querySelectorAll(".interest-chip"));
+      var interestCounter = document.getElementById("interest-counter");
+      var findCareerBtn = document.getElementById("find-career-btn");
+      var clearInterestsBtn = document.getElementById("clear-interests-btn");
+      var discoveryFeedback = document.getElementById("discovery-feedback");
+      var recommendationsArea = document.getElementById("recommendations-area");
+      var recommendationsTitle = document.getElementById("recommendations-title");
+      var recommendationsSubtitle = document.getElementById("recommendations-subtitle");
+      var recommendationsGrid = document.getElementById("recommendations-grid");
+
+      function updateInterestCounter() {
+        var count = selectedInterests.length;
+        interestCounter.textContent = count === 1 ? "1 selected" : count + " selected";
+      }
+
+      function renderCheckIcon(isSelected) {
+        return isSelected
+          ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+          : "";
+      }
+
+      interestChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var interest = chip.getAttribute("data-interest");
+          var idx = selectedInterests.indexOf(interest);
+          var checkSlot = chip.querySelector(".interest-chip-check");
+
+          if (idx === -1) {
+            selectedInterests.push(interest);
+            chip.classList.add("is-selected");
+            chip.setAttribute("aria-pressed", "true");
+            checkSlot.innerHTML = renderCheckIcon(true);
+          } else {
+            selectedInterests.splice(idx, 1);
+            chip.classList.remove("is-selected");
+            chip.setAttribute("aria-pressed", "false");
+            checkSlot.innerHTML = "";
+          }
+
+          updateInterestCounter();
+
+          // Clear previous empty warning immediately if user selects an interest
+          if (selectedInterests.length > 0 && discoveryFeedback.querySelector(".alert-banner--warning")) {
+            discoveryFeedback.innerHTML = "";
+          }
+        });
+      });
+
+      function showDiscoveryMessage(type, text) {
+        var banner = document.createElement("div");
+        banner.className = "alert-banner alert-banner--" + type;
+        banner.setAttribute("role", "status");
+        banner.innerHTML =
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;" aria-hidden="true">' +
+          '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>' +
+          '</svg>';
+        var msgSpan = document.createElement("span");
+        msgSpan.textContent = text;
+        banner.appendChild(msgSpan);
+
+        discoveryFeedback.innerHTML = "";
+        discoveryFeedback.appendChild(banner);
+      }
+
+      function buildRecommendationCard(career, matchedInterests) {
+        var card = document.createElement("article");
+        card.className = "rec-card";
+
+        var top = document.createElement("div");
+        top.className = "rec-card-top";
+
+        var titleEl = document.createElement("h4");
+        titleEl.style.marginBottom = "0";
+        titleEl.style.fontSize = "1.12rem";
+        titleEl.textContent = career.title;
+
+        var badges = document.createElement("div");
+        badges.className = "match-badges";
+        matchedInterests.forEach(function (interestName) {
+          var badge = document.createElement("span");
+          badge.className = "match-badge";
+          badge.textContent = interestName + " Match";
+          badges.appendChild(badge);
+        });
+
+        top.appendChild(titleEl);
+        top.appendChild(badges);
+
+        var desc = document.createElement("p");
+        desc.className = "career-desc";
+        desc.textContent = career.description;
+
+        var skillsWrap = document.createElement("div");
+        var skillsLabel = document.createElement("span");
+        skillsLabel.className = "career-meta-label";
+        skillsLabel.textContent = "Required Skills";
+        var skillList = document.createElement("div");
+        skillList.className = "skill-tags";
+        career.skills.forEach(function (skill) {
+          var tag = document.createElement("span");
+          tag.className = "skill-tag";
+          tag.textContent = skill;
+          skillList.appendChild(tag);
+        });
+        skillsWrap.appendChild(skillsLabel);
+        skillsWrap.appendChild(skillList);
+
+        var eduLine = document.createElement("p");
+        eduLine.className = "career-detail-line";
+        eduLine.innerHTML = "<strong>Education:</strong> ";
+        eduLine.appendChild(document.createTextNode(career.education));
+
+        var actionBtn = document.createElement("button");
+        actionBtn.type = "button";
+        actionBtn.className = "btn btn-ghost";
+        actionBtn.style.alignSelf = "flex-start";
+        actionBtn.textContent = "Explore Consultation for This Field";
+        actionBtn.addEventListener("click", function () {
+          var careerSelect = document.getElementById("career-field");
+          var matchedOption = Array.prototype.find.call(careerSelect.options, function (opt) {
+            return opt.value.toLowerCase().indexOf(career.category.toLowerCase()) !== -1;
+          });
+          if (matchedOption) {
+            careerSelect.value = matchedOption.value;
+          }
+          document.getElementById("consultation").scrollIntoView({ behavior: "smooth" });
+        });
+
+        card.appendChild(top);
+        card.appendChild(desc);
+        card.appendChild(skillsWrap);
+        card.appendChild(eduLine);
+        card.appendChild(actionBtn);
+        return card;
+      }
+
+      findCareerBtn.addEventListener("click", function () {
+        if (selectedInterests.length === 0) {
+          recommendationsArea.hidden = true;
+          recommendationsGrid.innerHTML = "";
+          showDiscoveryMessage("warning", "Please select at least one interest above before clicking \"Find My Career\".");
+          return;
+        }
+
+        // Score each career by how many selected interests it matches
+        var scored = CAREERS.map(function (career) {
+          var matches = career.interests.filter(function (item) {
+            return selectedInterests.indexOf(item) !== -1;
+          });
+          return {
+            career: career,
+            matches: matches,
+            score: matches.length
+          };
+        }).filter(function (entry) {
+          return entry.score > 0;
+        });
+
+        scored.sort(function (a, b) {
+          return b.score - a.score;
+        });
+
+        discoveryFeedback.innerHTML = "";
+        recommendationsGrid.innerHTML = "";
+
+        if (scored.length === 0) {
+          recommendationsArea.hidden = true;
+          showDiscoveryMessage("info", "No matching career pathways were found for the current combination. Try selecting another interest.");
+          return;
+        }
+
+        recommendationsTitle.textContent = "Recommended Career Pathways (" + scored.length + " Matches)";
+        recommendationsSubtitle.textContent = "Based on your selected interests: " + selectedInterests.join(", ") + ". Careers matching multiple interests appear first.";
+
+        scored.forEach(function (entry) {
+          recommendationsGrid.appendChild(buildRecommendationCard(entry.career, entry.matches));
+        });
+
+        recommendationsArea.hidden = false;
+        recommendationsArea.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      clearInterestsBtn.addEventListener("click", function () {
+        selectedInterests = [];
+        interestChips.forEach(function (chip) {
+          chip.classList.remove("is-selected");
+          chip.setAttribute("aria-pressed", "false");
+          chip.querySelector(".interest-chip-check").innerHTML = "";
+        });
+        updateInterestCounter();
+        discoveryFeedback.innerHTML = "";
+        recommendationsArea.hidden = true;
+        recommendationsGrid.innerHTML = "";
+      });
+
+      /* -----------------------------------------------------
+         3. Functionality 3: Career Pathways & Category Tabs
+         ----------------------------------------------------- */
+      var tabButtons = Array.prototype.slice.call(document.querySelectorAll("#pathway-tabs .tab-btn"));
+      var pathwaysGrid = document.getElementById("pathways-grid");
+      var pathwaysStatus = document.getElementById("pathways-status");
+
+      function renderCareerPathways(selectedCategory) {
+        var filtered = selectedCategory === "All"
+          ? CAREERS
+          : CAREERS.filter(function (career) {
+              return career.category === selectedCategory;
+            });
+
+        pathwaysGrid.innerHTML = "";
+
+        if (selectedCategory === "All") {
+          pathwaysStatus.textContent = "Showing all " + filtered.length + " career pathways across 7 categories";
+        } else {
+          pathwaysStatus.textContent = "Showing " + filtered.length + " career pathways in " + selectedCategory;
+        }
+
+        if (filtered.length === 0) {
+          var emptyMsg = document.createElement("p");
+          emptyMsg.textContent = "No careers found in this category.";
+          pathwaysGrid.appendChild(emptyMsg);
+          return;
+        }
+
+        filtered.forEach(function (career) {
+          var card = document.createElement("article");
+          card.className = "career-card";
+
+          var head = document.createElement("div");
+          head.className = "career-card-head";
+
+          var iconBox = document.createElement("div");
+          iconBox.className = "career-icon";
+          iconBox.innerHTML = createCategoryIconSvg(career.category);
+
+          var headMeta = document.createElement("div");
+          var catBadge = document.createElement("span");
+          catBadge.className = "career-category-tag";
+          catBadge.textContent = career.categoryLabel;
+
+          var title = document.createElement("h3");
+          title.className = "career-title";
+          title.textContent = career.title;
+
+          headMeta.appendChild(catBadge);
+          headMeta.appendChild(title);
+          head.appendChild(iconBox);
+          head.appendChild(headMeta);
+
+          var desc = document.createElement("p");
+          desc.className = "career-desc";
+          desc.textContent = career.description;
+
+          var skillsBox = document.createElement("div");
+          var skillsLabel = document.createElement("span");
+          skillsLabel.className = "career-meta-label";
+          skillsLabel.textContent = "Required Skills";
+          var skillTags = document.createElement("div");
+          skillTags.className = "skill-tags";
+          career.skills.forEach(function (skill) {
+            var tag = document.createElement("span");
+            tag.className = "skill-tag";
+            tag.textContent = skill;
+            skillTags.appendChild(tag);
+          });
+          skillsBox.appendChild(skillsLabel);
+          skillsBox.appendChild(skillTags);
+
+          var edu = document.createElement("p");
+          edu.className = "career-detail-line";
+          edu.innerHTML = "<strong>Education:</strong> ";
+          edu.appendChild(document.createTextNode(career.education));
+
+          var opps = document.createElement("p");
+          opps.className = "career-detail-line";
+          opps.innerHTML = "<strong>Opportunities:</strong> ";
+          opps.appendChild(document.createTextNode(career.opportunities));
+
+          card.appendChild(head);
+          card.appendChild(desc);
+          card.appendChild(skillsBox);
+          card.appendChild(edu);
+          card.appendChild(opps);
+
+          pathwaysGrid.appendChild(card);
+        });
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var category = btn.getAttribute("data-category");
+          tabButtons.forEach(function (other) {
+            other.classList.remove("is-active");
+            other.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+          renderCareerPathways(category);
+        });
+      });
+
+      renderCareerPathways("All");
+
+      /* -----------------------------------------------------
+         4. Guidance Services "Learn More" Modal
+         ----------------------------------------------------- */
+      var serviceModal = document.getElementById("service-modal");
+      var modalCloseBtn = document.getElementById("modal-close-btn");
+      var modalDismissBtn = document.getElementById("modal-dismiss-btn");
+      var modalCtaBtn = document.getElementById("modal-cta-btn");
+      var modalEyebrow = document.getElementById("modal-eyebrow");
+      var modalTitle = document.getElementById("modal-title");
+      var modalDesc = document.getElementById("modal-desc");
+      var modalBullets = document.getElementById("modal-bullets");
+      var lastFocusedElement = null;
+
+      function openServiceModal(serviceKey, triggerEl) {
+        var info = SERVICE_DETAILS[serviceKey];
+        if (!info) return;
+        lastFocusedElement = triggerEl || document.activeElement;
+
+        modalEyebrow.textContent = info.eyebrow;
+        modalTitle.textContent = info.title;
+        modalDesc.textContent = info.description;
+        modalBullets.innerHTML = "";
+
+        info.bullets.forEach(function (bulletText) {
+          var li = document.createElement("li");
+          li.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">' +
+            '<polyline points="20 6 9 17 4 12"/></svg>';
+          var span = document.createElement("span");
+          span.textContent = bulletText;
+          li.appendChild(span);
+          modalBullets.appendChild(li);
+        });
+
+        serviceModal.hidden = false;
+        serviceModal.classList.add("is-open");
+        modalCloseBtn.focus();
+      }
+
+      function closeServiceModal() {
+        serviceModal.classList.remove("is-open");
+        serviceModal.hidden = true;
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      }
+
+      document.querySelectorAll(".service-learn-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openServiceModal(btn.getAttribute("data-service"), btn);
+        });
+      });
+
+      modalCloseBtn.addEventListener("click", closeServiceModal);
+      modalDismissBtn.addEventListener("click", closeServiceModal);
+      modalCtaBtn.addEventListener("click", closeServiceModal);
+
+      serviceModal.addEventListener("click", function (event) {
+        if (event.target === serviceModal) {
+          closeServiceModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && serviceModal.classList.contains("is-open")) {
+          closeServiceModal();
+        }
+      });
+
+      /* -----------------------------------------------------
+         5. Success Stories Responsive Slider
+         ----------------------------------------------------- */
+      var storiesTrack = document.getElementById("stories-track");
+      var storySlides = Array.prototype.slice.call(document.querySelectorAll(".story-slide"));
+      var sliderPrev = document.getElementById("slider-prev");
+      var sliderNext = document.getElementById("slider-next");
+      var sliderDots = document.getElementById("slider-dots");
+      var currentSlideIndex = 0;
+
+      function getSlidesPerView() {
+        if (window.innerWidth >= 1280) return 3;
+        if (window.innerWidth >= 768) return 2;
+        return 1;
+      }
+
+      function getMaxSlideIndex() {
+        return Math.max(0, storySlides.length - getSlidesPerView());
+      }
+
+      function renderSliderDots() {
+        var maxIndex = getMaxSlideIndex();
+        sliderDots.innerHTML = "";
+        for (var i = 0; i <= maxIndex; i++) {
+          (function (index) {
+            var dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "slider-dot" + (index === currentSlideIndex ? " is-active" : "");
+            dot.setAttribute("aria-label", "Go to story position " + (index + 1));
+            dot.setAttribute("aria-selected", index === currentSlideIndex ? "true" : "false");
+            dot.addEventListener("click", function () {
+              goToSlide(index);
+            });
+            sliderDots.appendChild(dot);
+          })(i);
+        }
+      }
+
+      function goToSlide(index) {
+        var maxIndex = getMaxSlideIndex();
+        if (index < 0) {
+          currentSlideIndex = maxIndex;
+        } else if (index > maxIndex) {
+          currentSlideIndex = 0;
+        } else {
+          currentSlideIndex = index;
+        }
+
+        var slidePercent = 100 / getSlidesPerView();
+        storiesTrack.style.transform = "translateX(-" + (currentSlideIndex * slidePercent) + "%)";
+
+        var dots = sliderDots.querySelectorAll(".slider-dot");
+        dots.forEach(function (dot, i) {
+          if (i === currentSlideIndex) {
+            dot.classList.add("is-active");
+            dot.setAttribute("aria-selected", "true");
+          } else {
+            dot.classList.remove("is-active");
+            dot.setAttribute("aria-selected", "false");
+          }
+        });
+      }
+
+      sliderPrev.addEventListener("click", function () {
+        goToSlide(currentSlideIndex - 1);
+      });
+
+      sliderNext.addEventListener("click", function () {
+        goToSlide(currentSlideIndex + 1);
+      });
+
+      window.addEventListener("resize", function () {
+        var maxIndex = getMaxSlideIndex();
+        if (currentSlideIndex > maxIndex) {
+          currentSlideIndex = maxIndex;
+        }
+        renderSliderDots();
+        goToSlide(currentSlideIndex);
+      });
+
+      renderSliderDots();
+      goToSlide(0);
+
+      /* -----------------------------------------------------
+         6. Functionality 4: Consultation Form Validation & Demo Summary
+         ----------------------------------------------------- */
+      var form = document.getElementById("consultation-form");
+      var nameInput = document.getElementById("student-name");
+      var emailInput = document.getElementById("student-email");
+      var phoneInput = document.getElementById("student-phone");
+      var educationInput = document.getElementById("current-education");
+      var careerFieldInput = document.getElementById("career-field");
+      var dateInput = document.getElementById("preferred-date");
+      var messageInput = document.getElementById("student-message");
+      var confirmationBox = document.getElementById("consultation-confirmation");
+      var summaryList = document.getElementById("consultation-summary-list");
+
+      function getTodayLocalISO() {
+        var now = new Date();
+        var year = now.getFullYear();
+        var month = String(now.getMonth() + 1).padStart(2, "0");
+        var day = String(now.getDate()).padStart(2, "0");
+        return year + "-" + month + "-" + day;
+      }
+
+      // Set minimum date attribute to today dynamically
+      dateInput.setAttribute("min", getTodayLocalISO());
+
+      function setFieldError(inputEl, errorId, message) {
+        var errorEl = document.getElementById(errorId);
+        if (message) {
+          inputEl.classList.add("is-invalid");
+          inputEl.setAttribute("aria-invalid", "true");
+          errorEl.textContent = message;
+        } else {
+          inputEl.classList.remove("is-invalid");
+          inputEl.removeAttribute("aria-invalid");
+          errorEl.textContent = "";
+        }
+      }
+
+      function validateEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      }
+
+      function validatePhone(value) {
+        // Allow digits, spaces, +, -, parentheses; require 10 to 15 actual digits
+        if (!/^[0-9+\-\s()]+$/.test(value)) return false;
+        var digitsOnly = value.replace(/\D/g, "");
+        return digitsOnly.length >= 10 && digitsOnly.length <= 15;
+      }
+
+      function validateForm() {
+        var isValid = true;
+        var firstInvalid = null;
+
+        function fail(inputEl, errorId, msg) {
+          setFieldError(inputEl, errorId, msg);
+          if (!firstInvalid) firstInvalid = inputEl;
+          isValid = false;
+        }
+
+        var nameVal = nameInput.value.trim();
+        if (!nameVal) {
+          fail(nameInput, "error-student-name", "Please enter your full name.");
+        } else if (nameVal.length < 2) {
+          fail(nameInput, "error-student-name", "Name must be at least 2 characters.");
+        } else {
+          setFieldError(nameInput, "error-student-name", "");
+        }
+
+        var emailVal = emailInput.value.trim();
+        if (!emailVal) {
+          fail(emailInput, "error-student-email", "Please enter your email address.");
+        } else if (!validateEmail(emailVal)) {
+          fail(emailInput, "error-student-email", "Please enter a valid email address (e.g., name@example.com).");
+        } else {
+          setFieldError(emailInput, "error-student-email", "");
+        }
+
+        var phoneVal = phoneInput.value.trim();
+        if (!phoneVal) {
+          fail(phoneInput, "error-student-phone", "Please enter your phone number.");
+        } else if (!validatePhone(phoneVal)) {
+          fail(phoneInput, "error-student-phone", "Enter a valid phone number containing 10 to 15 digits.");
+        } else {
+          setFieldError(phoneInput, "error-student-phone", "");
+        }
+
+        var eduVal = educationInput.value;
+        if (!eduVal) {
+          fail(educationInput, "error-current-education", "Please select your current education level.");
+        } else {
+          setFieldError(educationInput, "error-current-education", "");
+        }
+
+        var careerVal = careerFieldInput.value;
+        if (!careerVal) {
+          fail(careerFieldInput, "error-career-field", "Please select an interested career field.");
+        } else {
+          setFieldError(careerFieldInput, "error-career-field", "");
+        }
+
+        var dateVal = dateInput.value;
+        var todayISO = getTodayLocalISO();
+        if (!dateVal) {
+          fail(dateInput, "error-preferred-date", "Please choose a preferred consultation date.");
+        } else if (dateVal < todayISO) {
+          fail(dateInput, "error-preferred-date", "Preferred date cannot be in the past.");
+        } else {
+          setFieldError(dateInput, "error-preferred-date", "");
+        }
+
+        var msgVal = messageInput.value.trim();
+        if (!msgVal) {
+          fail(messageInput, "error-student-message", "Please enter a brief message or question.");
+        } else if (msgVal.length < 10) {
+          fail(messageInput, "error-student-message", "Please provide at least 10 characters describing your goals.");
+        } else {
+          setFieldError(messageInput, "error-student-message", "");
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+        }
+
+        return isValid;
+      }
+
+      // Clear error when user edits field
+      [
+        [nameInput, "error-student-name"],
+        [emailInput, "error-student-email"],
+        [phoneInput, "error-student-phone"],
+        [educationInput, "error-current-education"],
+        [careerFieldInput, "error-career-field"],
+        [dateInput, "error-preferred-date"],
+        [messageInput, "error-student-message"]
+      ].forEach(function (pair) {
+        var el = pair[0];
+        var errId = pair[1];
+        var evtName = el.tagName === "SELECT" || el.type === "date" ? "change" : "input";
+        el.addEventListener(evtName, function () {
+          if (el.classList.contains("is-invalid")) {
+            setFieldError(el, errId, "");
+          }
+        });
+      });
+
+      function addSummaryRow(label, value, fullWidth) {
+        var item = document.createElement("div");
+        item.className = "summary-item" + (fullWidth ? " summary-item--full" : "");
+        var strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        item.appendChild(strong);
+        item.appendChild(document.createTextNode(value));
+        summaryList.appendChild(item);
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!validateForm()) {
+          confirmationBox.hidden = true;
+          return;
+        }
+
+        var submittedData = {
+          name: nameInput.value.trim(),
+          email: emailInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          education: educationInput.value,
+          careerField: careerFieldInput.value,
+          date: dateInput.value,
+          message: messageInput.value.trim()
+        };
+
+        summaryList.innerHTML = "";
+        addSummaryRow("Student Name", submittedData.name, false);
+        addSummaryRow("Email Address", submittedData.email, false);
+        addSummaryRow("Phone Number", submittedData.phone, false);
+        addSummaryRow("Current Education", submittedData.education, false);
+        addSummaryRow("Interested Field", submittedData.careerField, false);
+        addSummaryRow("Preferred Date", submittedData.date, false);
+        addSummaryRow("Message", submittedData.message, true);
+
+        confirmationBox.hidden = false;
+        form.reset();
+        dateInput.setAttribute("min", getTodayLocalISO());
+        confirmationBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      // Keep footer year current
+      var yearSpan = document.getElementById("current-year");
+      if (yearSpan) {
+        yearSpan.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
+</body>
+</html>
